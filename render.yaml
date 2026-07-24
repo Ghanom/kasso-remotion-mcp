@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: kasso-remotion-mcp
+    env: node
+    plan: starter
+    buildCommand: "npm run build"
+    startCommand: "npm run start"
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: NODE_ENV
+        value: production
+      - key: PUPPETEER_SKIP_CHROMIUM_DOWNLOAD
+        value: false
+      - key: MAX_CONCURRENCY
+        value: 2
+      - key: MAX_RETRIES
+        value: 3
+    disk:
+      name: kasso-data
+      mountPath: /data
+      sizeGB: 10
